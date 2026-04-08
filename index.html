@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>cak7</title>
+    </head>
+    <style>
+        body{
+            background-color: black;
+            color: yellow;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card{
+            background-color: rgba(65, 60, 60, 0.315);
+            color: rgb(234, 255, 0);
+            padding: 20px;
+            border: none;
+            border-radius: 30px;
+            width: 300px;
+            box-shadow: 0 0 20px rgb(213, 208, 56);
+            overflow: hidden;
+        } 
+
+        h2{
+            text-align: center;
+            
+        }
+
+        input{
+            padding: 10px;
+            width: 70%;
+            border-radius: 20px;
+            background-color: black;
+            color: red;
+        }
+
+        button{
+            padding: 10px;
+            background-color: rgb(226, 223, 37);
+            color: black;
+            margin-left: 10px;
+            border-radius: 20px;
+
+        }
+        button:hover{
+            background-color: rgb(237, 242, 143);
+
+        }
+
+        li{
+display: flex;
+justify-content: space-between;
+margin-top: 10px;
+flex-wrap: wrap;   /* ✅ FIX */
+padding: 10PX;
+}  
+       li span{
+max-width: 60%;
+word-break: break-word;
+}
+        p{
+            text-align: center;
+            color: red;
+        }
+
+    </style>
+    <body>
+        <div class="card">
+            <p>Abhinaycak7</p>
+            <h2>what is your favourite animal?</h2>
+            <input id="animal" placeholder="enter your animial">
+            <button onclick="addanimal()">Add</button>
+            <ul id="demo"></ul>
+        </div>
+        <script>
+            let animal = JSON.parse(localStorage.getItem("animal")) || [];
+
+display();
+
+function addanimal(){
+let name = document.getElementById("animal").value;
+
+if(name === ""){
+alert("Please enter animals");
+return;
+}
+
+animal.push(name);
+
+saveanimal();
+display();
+
+document.getElementById("animal").value = "";
+}
+
+function display(){
+
+let list = document.getElementById("demo");
+list.innerHTML = "";
+
+animal.forEach(function(item, index){
+
+let li = document.createElement("li");
+li.textContent = item;
+
+let donebtn = document.createElement("button");
+donebtn.textContent = "Done";
+
+donebtn.onclick = function(){
+li.style.textDecoration = "line-through";
+li.style.color = "red";
+};
+
+let remove = document.createElement("button");
+remove.textContent = "Delete";
+
+remove.onclick = function(){
+animal.splice(index, 1);
+saveanimal();
+display();
+};
+
+
+li.appendChild(donebtn);
+li.appendChild(remove);
+
+list.appendChild(li);
+
+});
+
+}
+
+function saveanimal(){
+localStorage.setItem("animal", JSON.stringify(animal));
+}
+        </script>
+    </body>
+</html>
